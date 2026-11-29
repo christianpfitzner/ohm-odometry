@@ -6,7 +6,8 @@ Start the simulator first, then this node in a second terminal:
     ros2 run ohm_odometry mecanum_drive_node.py
 
 You only change the places marked TODO. Wheel order everywhere: front left, front right,
-rear left, rear right.
+rear left, rear right. Stuck? In the folder ohm-odometry:
+    python3 hint.py mecanum 2    the next hint for TODO 2 of this file (mecanum 1 to mecanum 4)
 """
 import math
 import time

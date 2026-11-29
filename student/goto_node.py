@@ -9,7 +9,8 @@ Start the simulator for your own node, then this node instead of your drive node
     ros2 launch ohm_odometry diff.launch.py
     ros2 run ohm_odometry goto_node.py
 
-You only change the places marked TODO.
+You only change the places marked TODO. Stuck? In the folder ohm-odometry:
+    python3 hint.py E2a          the next hint for TODO E2a
 """
 import math
 

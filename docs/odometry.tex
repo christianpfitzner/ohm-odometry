@@ -50,9 +50,10 @@
 % ---------------------------------------------------------------- boxes
 \tcbset{base/.style={enhanced, breakable, boxrule=0pt, arc=1.5pt, left=8pt, right=8pt,
         top=5pt, bottom=5pt, before skip=8pt, after skip=8pt}}
-\newtcolorbox{todo}[1]{base, colback=ohmred!5, borderline west={2.5pt}{0pt}{ohmred},
-        title={\faPen~#1}, coltitle=ohmred, colbacktitle=ohmred!5, fonttitle=\bfseries,
-        attach title to upper={\quad}}
+% todo box, two arguments: the id of its hints (diff 2) and the title (TODO 2: inverse kinematics)
+\newtcolorbox{todo}[2]{base, colback=ohmred!5, borderline west={2.5pt}{0pt}{ohmred},
+        title={\faPen~#2\hfill{\mdseries\small\color{ohmgrey}\faLightbulb[regular]~\texttt{python3 hint.py #1}}},
+        coltitle=ohmred, colbacktitle=ohmred!5, fonttitle=\bfseries, toptitle=2pt, bottomtitle=0pt}
 \newtcolorbox{script}[1]{base, colback=black!3, borderline west={2.5pt}{0pt}{ohmgrey},
         title={\faBook~Lecture script, #1}, coltitle=ohmgrey, colbacktitle=black!3,
         fonttitle=\small\bfseries, toptitle=2pt, bottomtitle=0pt}
@@ -154,6 +155,16 @@ there. Your node runs in a second terminal:
 ros2 run ohm_odometry diff_drive_node.py
 \end{lstlisting}
 
+\paragraph{Hints.} Every TODO has three hints: the idea, how to write it in Python with a check in
+numbers, and the code. Each call opens the next one, in the folder \datei{ohm-odometry}:
+\begin{lstlisting}
+python3 hint.py diff 2
+\end{lstlisting}
+\thema{diff 1} to \thema{diff 4} are the TODOs of \datei{diff\_drive\_node.py}, \thema{mecanum 1} to
+\thema{mecanum 4} those of \datei{mecanum\_drive\_node.py}, \thema{E1a} to \thema{E2c} those of the extra
+tasks. \thema{python3 hint.py} alone shows the hints you have opened. A new hint opens only after you have
+tried the TODO yourself, and not within 5 minutes of the one before.
+
 \paragraph{What the node does.} 50 times per second the simulator sends the wheel encoders. For each
 message the node computes the wheel speeds, calls your forward kinematics and your odometry step,
 and publishes the new pose. The simulator draws it as a green outline of the robot, with a line for
@@ -246,11 +257,11 @@ With the speeds \(v_l, v_r\) at which the left and the right wheel roll, and the
 \end{equation}
 \end{script}
 
-\begin{todo}{TODO 1}
+\begin{todo}{diff 1}{TODO 1}
 Write the topic names of \cref{tab:interface} into the top of \datei{student/diff\_drive\_node.py}.
 \end{todo}
 
-\begin{todo}{TODO 2: inverse kinematics}
+\begin{todo}{diff 2}{TODO 2: inverse kinematics}
 \thema{inverse\_kinematics(v, omega)} with (1.30). It gives \(v_l, v_r\) in \(\mathrm{m/s}\), the
 simulator wants the wheels to turn at \(w\) in \(\mathrm{rad/s}\). A wheel with radius \(r_w\) that
 rolls at \(v\) turns at \(w = v / r_w\). In the code, \(b\) is \thema{B} and \(r_w\) is \thema{R}.
@@ -260,7 +271,7 @@ Start your node and drive. Forward: both wheels turn forward at the same speed. 
 left): the left wheel turns backward, the right one forward. \thema{ros2 topic echo} on your
 wheel-speed topic shows the numbers.
 
-\begin{todo}{TODO 3: forward kinematics}
+\begin{todo}{diff 3}{TODO 3: forward kinematics}
 \thema{forward\_kinematics(w\_left, w\_right)}: the left half of (1.30). Turn the wheel speeds back
 into rolling speeds first.
 \end{todo}
@@ -298,7 +309,7 @@ Pose update, with \(\phi_0\) the heading before the step:
 \end{equation}
 \end{script}
 
-\begin{todo}{TODO 4: odometry step}
+\begin{todo}{diff 4}{TODO 4: odometry step}
 \thema{odometry\_step(x, y, phi, v, omega, dt)} with (1.27) to (1.29). In the function you have \(v\)
 and \(\omega\), so \(\Delta s_k = v\,\Delta t\), \(\Delta\phi = \omega\,\Delta t\) and
 \(r = \Delta s_k / \Delta\phi\).
@@ -333,7 +344,7 @@ ros2 launch ohm_odometry mecanum.launch.py
 \begin{lstlisting}
 ros2 run ohm_odometry mecanum_drive_node.py
 \end{lstlisting}
-TODO 1, the topic names, is the same as in task 1.
+TODO 1, the topic names, is the same as in task 1 (hints: \thema{python3 hint.py mecanum 1}).
 
 \begin{figure}[ht]
   \centering
@@ -377,12 +388,12 @@ simulator every wheel is positive when it rolls forward. So
 \(w_\text{FR} = -\omega_1\) and \(w_\text{RR} = -\omega_3\).
 \end{note}
 
-\begin{todo}{TODO 2: inverse kinematics}
+\begin{todo}{mecanum 2}{TODO 2: inverse kinematics}
 \thema{inverse\_kinematics(vx, vy, omega)} with (1.39) and the note above. The line for the front left
 wheel is already there.
 \end{todo}
 
-\begin{todo}{TODO 3: forward kinematics}
+\begin{todo}{mecanum 3}{TODO 3: forward kinematics}
 \thema{forward\_kinematics(w\_fl, w\_fr, w\_rl, w\_rr)} with (1.40). Use \(\omega_1 = -w_\text{FR}\) and
 \(\omega_3 = -w_\text{RR}\).
 \end{todo}
@@ -412,7 +423,7 @@ For \(v_y = 0\) this is the step of task 2. (The exact step along the arc is sho
 \(\sin(\Delta\phi/2)/(\Delta\phi/2)\). At 50 steps per second that factor differs from 1 by less than
 \(10^{-4}\).)
 
-\begin{todo}{TODO 4: odometry step}
+\begin{todo}{mecanum 4}{TODO 4: odometry step}
 \thema{odometry\_step(x, y, phi, vx, vy, omega, dt)}: multiply out \cref{eq:odom} and write the three
 lines for \(x\), \(y\) and \(\phi\).
 \end{todo}

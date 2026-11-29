@@ -27,6 +27,7 @@ source install/setup.bash
 | `ros2 run ohm_odometry diff_drive_node.py` | your node (template `student/diff_drive_node.py`) |
 | `ros2 run ohm_odometry square_node.py` | extra task E1 |
 | `ros2 run ohm_odometry goto_node.py` | extra task E2 |
+| `python3 hint.py diff 2` | the next hint for a TODO, in this folder (`python3 hint.py` lists them) |
 
 For the mecanum drive use `mecanum_demo.launch.py`, `mecanum.launch.py` and `mecanum_drive_node.py`.
 
@@ -38,3 +39,5 @@ Launch arguments: `robot:=`, `rviz:=`, `headless:=`, `seconds:=`. If the simulat
 ```bash
 python3 -m pytest test -q
 ```
+
+The hint texts are written in `ohm-odometry-solutions/hints_source.py`, which writes `ohm_odometry/hints.dat`.
