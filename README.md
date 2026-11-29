@@ -3,6 +3,7 @@
 Lab *Kinematics and odometry* for the simulator
 [ir-mecanum-lab](https://github.com/christianpfitzner/ir-mecanum-lab). Handout: [docs/odometry.pdf](docs/odometry.pdf),
 the same text in the [wiki](https://github.com/christianpfitzner/ohm-odometry/wiki).
+Questions: [Discussions](https://github.com/christianpfitzner/ohm-odometry/discussions), category *Q&A*.
 
 ## Install
 

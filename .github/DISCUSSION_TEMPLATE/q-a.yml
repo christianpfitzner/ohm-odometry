@@ -1,0 +1,25 @@
+title: "[TODO ] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you ask: `python3 hint.py diff 2` (your TODO) gives the next hint.
+        Everybody can read this: post the error and the few lines around it, not your whole solution.
+  - type: input
+    id: block
+    attributes:
+      label: TODO or task
+      placeholder: "TODO diff 2, or task 3"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try, and what happened?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: The error message, or what the terminal prints
+      render: text
