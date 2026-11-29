@@ -1,0 +1,38 @@
+# Checked on every push: which TODO still holds its placeholder, and the tests of the lab.
+# Tab Actions, the run, its summary. In a fork: switch Actions on once in the tab Actions.
+name: check
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+    env:
+      PYTHONDONTWRITEBYTECODE: 1
+    defaults:
+      run:
+        shell: bash
+        working-directory: lab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: lab
+      - uses: actions/checkout@v4                         # the simulator, next door as on your computer
+        with:
+          repository: christianpfitzner/ir-mecanum-lab
+          path: ir-mecanum-lab
+      - name: Python packages
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends python3-pygame
+      - name: TODOs
+        run: |
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          from ohm_odometry import hints
+          print("### TODOs\n\n| TODO | file | state |\n|---|---|---|")
+          for block, entry in hints.load()["blocks"].items():
+              state = "⬜ placeholder" if hints.untouched(entry) else "📝 written"
+              print(f"| {block} | student/{entry['file']} | {state} |")
+          print("\nThe TODOs have no tests of their own: the handout says how to check them in the simulator.")
+          PY
+      - name: Tests of the lab
+        if: ${{ !cancelled() }}
+        run: source /opt/ros/jazzy/setup.bash && python3 -m pytest -q -p no:cacheprovider test

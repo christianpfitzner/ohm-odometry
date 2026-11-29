@@ -40,3 +40,5 @@ Launch arguments: `robot:=`, `rviz:=`, `headless:=`, `seconds:=`. If the simulat
 ```bash
 python3 -m pytest test -q
 ```
+
+On GitHub every push runs the tests and lists the TODOs still open too: tab *Actions*, the run, its summary (in a fork switch Actions on there once).
