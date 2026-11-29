@@ -1,7 +1,8 @@
 # ohm_odometry
 
 Lab *Kinematics and odometry* for the simulator
-[ir-mecanum-lab](https://github.com/christianpfitzner/ir-mecanum-lab). Handout: `docs/odometry.pdf`.
+[ir-mecanum-lab](https://github.com/christianpfitzner/ir-mecanum-lab). Handout: [docs/odometry.pdf](docs/odometry.pdf),
+the same text in the [wiki](https://github.com/christianpfitzner/ohm-odometry/wiki).
 
 ## Install
 
@@ -39,5 +40,3 @@ Launch arguments: `robot:=`, `rviz:=`, `headless:=`, `seconds:=`. If the simulat
 ```bash
 python3 -m pytest test -q
 ```
-
-The hint texts are written in `ohm-odometry-solutions/hints_source.py`, which writes `ohm_odometry/hints.dat`.
