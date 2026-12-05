@@ -137,7 +137,7 @@ colcon build --symlink-install --packages-select mecanum_lab_interfaces mecanum_
 \begin{lstlisting}
 source install/setup.bash
 \end{lstlisting}
-You do not need to build again after a change to your node. Just start it again.
+You do not need to build again after a change to your node. Start it again.
 
 \paragraph{Two ways to start the simulator.}
 \begin{itemize}
@@ -162,8 +162,8 @@ python3 hint.py diff 2
 \end{lstlisting}
 \thema{diff 1} to \thema{diff 4} are the TODOs of \datei{diff\_drive\_node.py}, \thema{mecanum 1} to
 \thema{mecanum 4} those of \datei{mecanum\_drive\_node.py}, \thema{E1a} to \thema{E2c} those of the extra
-tasks. \thema{python3 hint.py} alone shows the hints you have opened. A new hint opens only after you have
-tried the TODO yourself, and not within 5 minutes of the one before.
+tasks. \thema{python3 hint.py} alone shows the hints you have opened. The first hint of a TODO opens at
+once, the next one only after a try of your own and five minutes after the previous one.
 
 \paragraph{What the node does.} 50 times per second the simulator sends the wheel encoders. For each
 message the node computes the wheel speeds, calls your forward kinematics and your odometry step,
